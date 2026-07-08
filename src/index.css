@@ -1,0 +1,131 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* -------------------------------------------------------------------------
+   Design tokens - NTR District Smart Health Command Center
+   Palette: clinical teal-ink primary, burnt-amber alert accent (not stock
+   red/green traffic-light defaults), cool near-white surface.
+   Type: Fraunces (display, used sparingly) + Inter (UI/body) + IBM Plex
+   Mono (ids, hashes, data readouts).
+   ------------------------------------------------------------------------- */
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Core surfaces */
+  --color-canvas: #f5f7f7;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #eef2f1;
+  --color-border: #dde4e2;
+  --color-border-strong: #c3cdca;
+
+  /* Ink / text */
+  --color-ink: #0f2320;
+  --color-ink-muted: #4b5b58;
+  --color-ink-faint: #7c8a87;
+
+  /* Primary - deep clinical teal */
+  --color-primary-950: #06201d;
+  --color-primary-900: #0e3b36;
+  --color-primary-800: #124a43;
+  --color-primary-700: #1c6e62;
+  --color-primary-600: #24857a;
+  --color-primary-500: #2f9d8f;
+  --color-primary-100: #dcece9;
+  --color-primary-50: #eef6f4;
+
+  /* Accent - burnt amber (alerts / critical, not stock red) */
+  --color-amber-900: #7a3410;
+  --color-amber-700: #b3541e;
+  --color-amber-500: #d97b3c;
+  --color-amber-100: #f7e3d1;
+  --color-amber-50: #fbeee1;
+
+  /* Success - muted forest */
+  --color-success-700: #2f6f4e;
+  --color-success-100: #dcecdf;
+
+  /* Data-viz series (deliberate set, not a rainbow) */
+  --color-viz-teal: #2f9d8f;
+  --color-viz-amber: #c98a3b;
+  --color-viz-indigo: #5c6bc0;
+  --color-viz-clay: #a25a4c;
+  --color-viz-slate: #6b7a90;
+
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  --shadow-card: 0 1px 2px 0 rgb(15 35 32 / 0.04), 0 1px 8px -2px rgb(15 35 32 / 0.06);
+  --shadow-panel: 0 4px 16px -4px rgb(15 35 32 / 0.10), 0 1px 3px 0 rgb(15 35 32 / 0.06);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: var(--color-primary-100);
+    color: var(--color-primary-900);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-600);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-mono-data {
+    font-family: var(--font-mono);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--color-border-strong);
+    border-radius: 999px;
+  }
+}
