@@ -8,6 +8,7 @@ import {
   Boxes,
   TrendingUp,
   Users,
+  Building2,
 } from "lucide-react";
 import type { UserRole } from "@/types";
 
@@ -25,6 +26,12 @@ export interface NavItem {
  * assign/release/find-by-aadhaar, not a full bed board.
  */
 export const NAV_ITEMS: NavItem[] = [
+  {
+    label: "District Overview",
+    path: "/district",
+    icon: Building2,
+    roles: ["DISTRICT_ADMIN"],
+  },
   {
     label: "Overview",
     path: "/overview",

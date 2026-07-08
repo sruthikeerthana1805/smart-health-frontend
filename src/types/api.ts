@@ -18,7 +18,7 @@
 import type { Visit, Patient, ExpiryBatch } from "./models";
 
 /** Frontend-only convention — not enforced by the backend. */
-export type UserRole = "NURSE" | "DOCTOR" | "PHARMACY" | "ADMIN";
+export type UserRole = "NURSE" | "DOCTOR" | "PHARMACY" | "ADMIN" | "DISTRICT_ADMIN";
 
 /* ----------------------------- GraphQL ---------------------------------- */
 /** query facilityDashboard(facilityId) — src/graphql/schema.ts */
@@ -62,6 +62,41 @@ export interface FacilitySummary {
   doctorQueueLength: number;
   pharmacyQueueLength: number;
   lowStockAlertCount: number;
+}
+
+/** One entry in GET /api/district/overview's `facilities` array */
+export interface DistrictFacilitySummary extends FacilitySummary {
+  facilityName: string;
+  facilityType: "PHC" | "CHC";
+  location: string;
+  population: number;
+}
+
+/** GET /api/district/overview — every facility's summary + district totals */
+export interface DistrictOverview {
+  districtName: string;
+  totals: {
+    facilityCount: number;
+    phcCount: number;
+    chcCount: number;
+    patientsInProcess: number;
+    bedsAvailable: number;
+    bedsTotal: number;
+    doctorsPresent: number;
+    doctorsTotal: number;
+    doctorQueueLength: number;
+    pharmacyQueueLength: number;
+    lowStockAlertCount: number;
+  };
+  facilities: DistrictFacilitySummary[];
+}
+
+/** GET /api/district/facilities — lightweight list */
+export interface FacilityListEntry {
+  id: string;
+  name: string;
+  type: "PHC" | "CHC";
+  location: string;
 }
 
 /** GET /api/forecast/:facilityId/:drugId — Gemini-backed (falls back to moving average) */

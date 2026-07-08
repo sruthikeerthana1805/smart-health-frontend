@@ -9,6 +9,7 @@ import PharmacyQueuePage from "@/pages/PharmacyQueuePage";
 import InventoryPage from "@/pages/InventoryPage";
 import ForecastPage from "@/pages/ForecastPage";
 import StaffPage from "@/pages/StaffPage";
+import DistrictDashboardPage from "@/pages/DistrictDashboardPage";
 
 export const router = createBrowserRouter([
   {
@@ -18,6 +19,14 @@ export const router = createBrowserRouter([
   {
     element: <DashboardLayout />,
     children: [
+      {
+        path: "/district",
+        element: <DistrictDashboardPage />,
+        handle: {
+          title: "District Overview",
+          description: "Every PHC and CHC in NTR district, at a glance.",
+        },
+      },
       {
         path: "/overview",
         element: <OverviewPage />,

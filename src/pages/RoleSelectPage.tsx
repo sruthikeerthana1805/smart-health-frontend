@@ -1,7 +1,7 @@
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Activity, Stethoscope, Pill, ClipboardList, ShieldCheck } from "lucide-react";
+import { Activity, Stethoscope, Pill, ClipboardList, ShieldCheck, Building2, ChevronRight } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -18,6 +18,14 @@ const SEEDED_FACILITIES: FacilityOption[] = [
   { id: "PHC-GOVERNORPET", name: "PHC Governorpet" },
   { id: "CHC-VIJAYAWADA", name: "CHC Vijayawada Central" },
 ];
+
+/**
+ * District Admin isn't scoped to one facility — this is just a stand-in so
+ * the shared DashboardLayout (which requires a facilityId in session) does
+ * not redirect back to "/". It's never sent to the backend as a real
+ * facilityId; /api/district/overview takes no facilityId param at all.
+ */
+const DISTRICT_CONTEXT: FacilityOption = { id: "DISTRICT-NTR", name: "NTR District" };
 
 const ROLES: Array<{ role: UserRole; label: string; description: string; icon: typeof Stethoscope }> = [
   {
@@ -55,6 +63,12 @@ export default function RoleSelectPage() {
 
   const resolvedFacilityId = customFacilityId.trim() || facilityId;
 
+  function handleEnterDistrict() {
+    setFacility(DISTRICT_CONTEXT);
+    setRole("DISTRICT_ADMIN");
+    navigate("/district");
+  }
+
   function handleContinue() {
     if (!selectedRole || !resolvedFacilityId) return;
     const known = SEEDED_FACILITIES.find((f) => f.id === resolvedFacilityId);
@@ -82,6 +96,28 @@ export default function RoleSelectPage() {
             NTR District &middot; Primary &amp; Community Health Centers
           </p>
         </div>
+
+        <button
+          onClick={handleEnterDistrict}
+          className="mb-4 flex w-full items-center justify-between gap-3 rounded-md border border-primary-600 bg-primary-50 px-4 py-3.5 text-left transition-colors hover:bg-primary-100"
+        >
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-900 text-white">
+              <Building2 className="h-4 w-4" strokeWidth={2.25} />
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-primary-900">District Administration</p>
+              <p className="text-[11.5px] text-primary-700/80">
+                Monitor every PHC &amp; CHC across NTR district — no facility login needed
+              </p>
+            </div>
+          </div>
+          <ChevronRight className="h-4 w-4 shrink-0 text-primary-700" />
+        </button>
+
+        <p className="mb-4 text-center text-[11px] uppercase tracking-wide text-ink-faint">
+          or sign into a single facility
+        </p>
 
         <Card className="shadow-[var(--shadow-panel)]">
           <CardHeader>

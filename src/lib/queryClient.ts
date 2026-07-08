@@ -16,6 +16,7 @@ export const queryClient = new QueryClient({
 /** Central query key registry — keeps invalidation calls typo-proof. */
 export const queryKeys = {
   facilitySummary: (facilityId: string) => ["summary", facilityId] as const,
+  districtOverview: () => ["district", "overview"] as const,
   facilityDashboard: (facilityId: string) => ["dashboard", facilityId] as const,
   inventory: (facilityId: string) => ["inventory", facilityId] as const,
   drugForecast: (facilityId: string, drugId: string) =>
